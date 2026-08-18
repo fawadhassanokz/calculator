@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Modern Calculator - Fawad Hassan</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
+}
+
+/* BODY */
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px 10px;
+
+background:linear-gradient(-45deg,#667eea,#764ba2,#00c6ff,#0072ff);
+background-size:400% 400%;
+animation:bg 15s ease infinite;
+
+transition:.4s;
+}
+
+/* SOFT BACKGROUND ANIMATION */
+
+@keyframes bg{
+
+0%{
+background-position:0% 50%;
+}
+
+50%{
+background-position:100% 50%;
+}
+
+100%{
+background-position:0% 50%;
+}
+
+}
+
+
+/* LIGHT MODE */
+
+body.light{
+
+background:linear-gradient(
+135deg,
+#e8ecff,
+#ffffff,
+#dff7ff
+);
+
+}
+
+
+/* CONTAINER */
+
+.container{
+width:100%;
+max-width:380px;
+text-align:center;
+}
+
+
+/* PROFILE */
+
+.profile{
+position:relative;
+}
+
+
+.profile img{
+
+width:150px;
+height:150px;
+
+border-radius:50%;
+
+object-fit:fill;
+
+border:5px solid white;
+
+box-shadow:0 0 25px cyan;
+
+animation:float 3s ease-in-out infinite;
+
+}
+
+
+@keyframes float{
+
+0%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+100%{
+transform:translateY(0);
+}
+
+}
+
+
+/* NAME */
+
+.profile h1{
+
+color:white;
+
+margin-top:12px;
+
+font-size:28px;
+
+letter-spacing:2px;
+
+}
+
+body.light .profile h1{
+color:#111827;
+}
+
+
+/* TEXT */
+
+.profile p{
+
+color:#ddd;
+
+margin-bottom:8px;
+
+font-size:16px;
+
+}
+
+body.light .profile p{
+color:#374151;
+}
+
+
+/* THEME BUTTON AREA */
+
+.theme-area{
+
+display:flex;
+
+justify-content:flex-end;
+
+margin-top:-5px;
+
+margin-bottom:8px;
+
+}
+
+
+/* DARK LIGHT BUTTON */
+
+.theme-btn{
+
+width:45px;
+
+height:45px;
+
+border:none;
+
+border-radius:50%;
+
+cursor:pointer;
+
+font-size:21px;
+
+background:#222;
+
+color:white;
+
+box-shadow:0 4px 15px rgba(0,0,0,.3);
+
+transition:.3s;
+
+}
+
+
+.theme-btn:hover{
+
+transform:scale(1.08);
+
+}
+
+
+/* LIGHT MODE BUTTON */
+
+body.light .theme-btn{
+
+background:white;
+
+color:#111;
+
+box-shadow:0 4px 15px rgba(0,0,0,.18);
+
+}
+
+
+/* CALCULATOR */
+
+.calculator{
+
+width:100%;
+
+padding:20px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,.13);
+
+backdrop-filter:blur(15px);
+
+box-shadow:0 0 30px rgba(0,255,255,.35);
+
+border:1px solid rgba(255,255,255,.2);
+
+}
+
+
+/* DISPLAY */
+
+.display{
+
+background:#111;
+
+color:#00ffcc;
+
+padding:18px;
+
+min-height:70px;
+
+font-size:32px;
+
+text-align:right;
+
+border-radius:10px;
+
+margin-bottom:15px;
+
+overflow:hidden;
+
+word-break:break-all;
+
+}
+
+
+/* BUTTON GRID */
+
+.buttons{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:10px;
+
+}
+
+
+/* BUTTON */
+
+button{
+
+height:60px;
+
+font-size:22px;
+
+border:none;
+
+border-radius:15px;
+
+cursor:pointer;
+
+background:#222;
+
+color:white;
+
+transition:.3s;
+
+}
+
+
+button:hover{
+
+transform:scale(1.05);
+
+background:#333;
+
+}
+
+
+button:active{
+
+transform:scale(.95);
+
+}
+
+
+/* OPERATOR */
+
+.operator{
+
+background:#ff9800;
+
+}
+
+
+/* EQUAL */
+
+.equal{
+
+grid-column:span 2;
+
+background:#00c897;
+
+}
+
+
+/* CLEAR */
+
+.clear{
+
+background:#ff3d3d;
+
+}
+
+
+/* HISTORY */
+
+.history{
+
+margin-top:18px;
+
+padding:15px;
+
+border-radius:15px;
+
+background:rgba(0,0,0,.22);
+
+color:white;
+
+text-align:left;
+
+}
+
+
+.history-header{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-bottom:10px;
+
+}
+
+
+.history-header h2{
+
+font-size:18px;
+
+}
+
+
+.clear-history{
+
+height:auto;
+
+padding:7px 12px;
+
+font-size:13px;
+
+background:#ff3d3d;
+
+}
+
+
+#historyList{
+
+max-height:160px;
+
+overflow-y:auto;
+
+}
+
+
+.history-item{
+
+padding:8px 4px;
+
+border-bottom:1px solid rgba(255,255,255,.15);
+
+font-size:15px;
+
+word-break:break-all;
+
+}
+
+
+.history-item:last-child{
+
+border-bottom:none;
+
+}
+
+
+/* LIGHT MODE CALCULATOR */
+
+body.light .calculator{
+
+background:rgba(255,255,255,.65);
+
+box-shadow:0 10px 30px rgba(0,0,0,.15);
+
+border:1px solid rgba(0,0,0,.08);
+
+}
+
+
+/* LIGHT MODE NORMAL BUTTONS */
+
+body.light .buttons button{
+
+background:#e5e7eb;
+
+color:#111827;
+
+}
+
+
+/* KEEP COLORS */
+
+body.light .buttons .operator{
+
+background:#ff9800;
+
+color:white;
+
+}
+
+
+body.light .buttons .equal{
+
+background:#00c897;
+
+color:white;
+
+}
+
+
+body.light .buttons .clear{
+
+background:#ff3d3d;
+
+color:white;
+
+}
+
+
+/* LIGHT HISTORY */
+
+body.light .history{
+
+background:rgba(255,255,255,.75);
+
+color:#111827;
+
+}
+
+
+body.light .history-item{
+
+border-bottom:1px solid rgba(0,0,0,.1);
+
+}
+
+
+/* MOBILE */
+
+@media(max-width:400px){
+
+.profile img{
+
+width:120px;
+
+height:120px;
+
+}
+
+.profile h1{
+
+font-size:24px;
+
+}
+
+.calculator{
+
+padding:15px;
+
+}
+
+button{
+
+height:55px;
+
+font-size:20px;
+
+}
+
+.display{
+
+font-size:27px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+<!-- PROFILE -->
+
+<div class="profile">
+
+<img src="profile.png" alt="Fawad Hassan">
+
+<h1>FAWAD HASSAN</h1>
+
+<p>👇 Modern Calculator 👇</p>
+
+<p>Please zoom 👌 out so the full calculator is visible 🤏</p>
+
+
+<!-- DARK / LIGHT BUTTON -->
+<h2>White and Dark MOOD↘</h2>
+
+<div class="theme-area">
+
+<button
+class="theme-btn"
+id="themeButton"
+onclick="toggleTheme()">
+
+
+
+</button>
+
+</div>
+
+</div>
+
+
+
+<!-- CALCULATOR -->
+
+<div class="calculator">
+
+
+<!-- DISPLAY -->
+
+<div
+class="display"
+id="display">
+
+0
+
+</div>
+
+
+
+<!-- BUTTONS -->
+
+<div class="buttons">
+
+
+<button
+class="clear"
+onclick="clearDisplay()">
+
+C
+
+</button>
+
+
+<button onclick="back()">
+
+⌫
+
+</button>
+
+
+<button
+class="operator"
+onclick="add('/')">
+
+÷
+
+</button>
+
+
+<button
+class="operator"
+onclick="add('*')">
+
+×
+
+</button>
+
+
+
+<button onclick="add('7')">
+
+7
+
+</button>
+
+
+<button onclick="add('8')">
+
+8
+
+</button>
+
+
+<button onclick="add('9')">
+
+9
+
+</button>
+
+
+<button
+class="operator"
+onclick="add('-')">
+
+−
+
+</button>
+
+
+
+<button onclick="add('4')">
+
+4
+
+</button>
+
+
+<button onclick="add('5')">
+
+5
+
+</button>
+
+
+<button onclick="add('6')">
+
+6
+
+</button>
+
+
+<button
+class="operator"
+onclick="add('+')">
+
++
+
+</button>
+
+
+
+<button onclick="add('1')">
+
+1
+
+</button>
+
+
+<button onclick="add('2')">
+
+2
+
+</button>
+
+
+<button onclick="add('3')">
+
+3
+
+</button>
+
+
+<button
+class="equal"
+onclick="calculate()">
+
+=
+
+</button>
+
+
+
+<button onclick="add('0')">
+
+0
+
+</button>
+
+
+<button onclick="add('.')">
+
+.
+
+</button>
+
+
+</div>
+
+
+
+<!-- HISTORY -->
+
+<div class="history">
+
+
+<div class="history-header">
+
+<h2>🕘 History</h2>
+
+<button
+class="clear-history"
+onclick="clearHistory()">
+
+Clear
+
+</button>
+
+</div>
+
+
+<div id="historyList"></div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* DISPLAY */
+
+const display =
+document.getElementById("display");
+
+
+/* ADD */
+
+function add(v){
+
+if(display.innerText=="0"){
+
+display.innerText=v;
+
+}
+
+else{
+
+display.innerText+=v;
+
+}
+
+}
+
+
+/* CLEAR DISPLAY */
+
+function clearDisplay(){
+
+display.innerText="0";
+
+}
+
+
+/* BACKSPACE */
+
+function back(){
+
+display.innerText=
+display.innerText.slice(0,-1);
+
+
+if(display.innerText==""){
+
+display.innerText="0";
+
+}
+
+}
+
+
+/* CALCULATE */
+
+function calculate(){
+
+try{
+
+const expression=
+display.innerText;
+
+const result=
+eval(expression);
+
+display.innerText=result;
+
+addToHistory(
+expression,
+result
+);
+
+}
+
+catch{
+
+display.innerText="Error";
+
+}
+
+}
+
+
+
+/* =========================
+   PERSONAL HISTORY
+========================= */
+
+
+/*
+
+localStorage ہر browser/user
+کی اپنی history رکھتا ہے۔
+
+User A کی history
+User B کو نہیں ملے گی۔
+
+*/
+
+let history=
+JSON.parse(
+localStorage.getItem(
+"calculatorHistory"
+)
+)||[];
+
+
+/* ADD HISTORY */
+
+function addToHistory(
+expression,
+result
+){
+
+history.unshift({
+
+expression:expression,
+
+result:result
+
+});
+
+
+/* صرف آخری 20 calculations */
+
+if(history.length>20){
+
+history.pop();
+
+}
+
+
+localStorage.setItem(
+
+"calculatorHistory",
+
+JSON.stringify(history)
+
+);
+
+
+showHistory();
+
+}
+
+
+/* SHOW HISTORY */
+
+function showHistory(){
+
+const historyList=
+document.getElementById(
+"historyList"
+);
+
+
+if(history.length===0){
+
+historyList.innerHTML=
+"<div class='history-item'>No calculations yet.</div>";
+
+return;
+
+}
+
+
+historyList.innerHTML="";
+
+
+history.forEach(item=>{
+
+const div=
+document.createElement("div");
+
+div.className=
+"history-item";
+
+div.innerText=
+`${item.expression} = ${item.result}`;
+
+historyList.appendChild(div);
+
+});
+
+}
+
+
+/* CLEAR HISTORY */
+
+function clearHistory(){
+
+history=[];
+
+localStorage.removeItem(
+"calculatorHistory"
+);
+
+showHistory();
+
+}
+
+
+
+/* =========================
+   DARK / LIGHT MODE
+========================= */
+
+function toggleTheme(){
+
+document.body.classList.toggle(
+"light"
+);
+
+
+const isLight=
+document.body.classList.contains(
+"light"
+);
+
+
+const button=
+document.getElementById(
+"themeButton"
+);
+
+
+if(isLight){
+
+button.innerText="☀️";
+
+localStorage.setItem(
+"calculatorTheme",
+"light"
+);
+
+}
+
+else{
+
+button.innerText="🌙";
+
+localStorage.setItem(
+"calculatorTheme",
+"dark"
+);
+
+}
+
+}
+
+
+/* LOAD SAVED THEME */
+
+const savedTheme=
+localStorage.getItem(
+"calculatorTheme"
+);
+
+
+if(savedTheme==="light"){
+
+document.body.classList.add(
+"light"
+);
+
+document.getElementById(
+"themeButton"
+).innerText="☀️";
+
+}
+
+
+
+/* KEYBOARD SUPPORT */
+
+document.addEventListener(
+"keydown",
+e=>{
+
+
+if(
+"0123456789+-*/."
+.includes(e.key)
+){
+
+add(e.key);
+
+}
+
+
+if(e.key==="Enter"){
+
+calculate();
+
+}
+
+
+if(e.key==="Backspace"){
+
+back();
+
+}
+
+
+if(e.key==="Escape"){
+
+clearDisplay();
+
+}
+
+});
+
+
+
+/* SHOW HISTORY */
+
+showHistory();
+
+
+</script>
+
+
+</body>
+</html>
